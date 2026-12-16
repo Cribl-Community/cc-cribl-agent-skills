@@ -3,7 +3,7 @@
 Behavioral descriptions of Cribl terminology for AI context injection. Format: **term** →
 behavioral description → `[GOTCHA]` where misattribution is common.
 
-Based on Cribl Stream/Edge behavior as of version 4.21.x (validated November 2026).
+Based on Cribl Stream/Edge behavior as of version 4.21.x (validated December 2026).
 
 ---
 
@@ -445,4 +445,4 @@ config reloads, connection state changes, errors, and warnings. Each WP writes i
 | "Guard sends data to external AI" | Guard's NER model runs locally on Worker Nodes. No data leaves the pipeline for PII detection. |
 
 ---
-Last updated: November 2026 | Cribl version: 4.21.x
+Last updated: December 2026 | Cribl version: 4.21.x

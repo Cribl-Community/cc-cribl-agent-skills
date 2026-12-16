@@ -2,7 +2,7 @@
 
 Edge-specific terminology: collectors, K8s integration, fleet management, platform detection.
 
-Based on Cribl Edge behavior as of version 4.x (validated May 2026).
+Based on Cribl Edge behavior as of version 4.21.x (validated December 2026).
 
 ---
 
@@ -164,4 +164,4 @@ These endpoints are mounted under the `/edge/` path prefix.
 | Predicate | Predicate parser for macOS log queries |
 
 ---
-Last updated: May 2026 | Cribl version: 4.x
+Last updated: December 2026 | Cribl version: 4.21.x

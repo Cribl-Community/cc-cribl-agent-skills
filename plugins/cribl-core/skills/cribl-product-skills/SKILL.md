@@ -329,7 +329,7 @@ service:
 - HTTP: plays nicer with load balancers, API gateways, proxies; fine for most setups.
 - gRPC: faster/more efficient; use if your full stack is gRPC/HTTP2-aware.
 
-**Auth and TLS:** Both are available on the OTel Source. OTel Auth is on the 2026 Cribl roadmap — more to come.
+**Auth and TLS:** Both are available on the OTel Source. See the Cribl docs for the latest authentication options.
 
 **Source options are per-Source** — you may want multiple Sources or Worker Groups depending on versioning, protocol, and extraction needs.
 

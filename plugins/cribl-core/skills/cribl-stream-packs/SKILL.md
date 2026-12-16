@@ -169,8 +169,10 @@ functions:
 | `description` | Free‑form, human‑readable. STRONGLY encouraged on every Function. |
 | `conf` | Function‑specific configuration object — schema differs per Function. |
 
-### Allowlisted Function `id` values (Cribl Stream 4.17)
+### Allowlisted Function `id` values (Cribl Stream 4.21)
 `aggregations`, `aggregate_metrics`, `auto_timestamp`, `cef_serializer`, `chain`, `clone`, `code`, `comment`, `dns_lookup`, `drop`, `drop_dimensions`, `dynamic_sampling`, `eval`, `event_breaker`, `flatten`, `fold_keys`, `geoip`, `grok`, `guard`, `json_unroll`, `lookup`, `mask`, `numerify`, `otlp_logs`, `otlp_metrics`, `otlp_traces`, `parser`, `publish_metrics`, `redis`, `regex_extract`, `regex_filter`, `rename`, `rollup_metrics`, `sampling`, `serde`, `serialize`, `snmp_trap_serialize`, `suppress`, `tee`, `unroll`, `xml_unroll`, `windows_sid_lookup`.
+
+> **Deprecated as of 4.21:** `tee`, `reverse_dns`, `prometheus_publisher`, `trim_timestamp`. These still work but may be removed in a future release. Prefer `clone` over `tee` for new pipelines.
 
 > Two Functions handle structured parsing and they have **different YAML schemas** — do not mix them up (we hit this bug in §15):
 > - `parser` — the **Parser** Function. Uses a Parser Library entry (`lib`, `type`, `srcField`, `destField`, `fields`). Best when you want to declare reusable parsing logic at Library level.

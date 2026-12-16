@@ -5,7 +5,7 @@ workspace resources.
 
 This module focuses on product-facing Cribl.Cloud terminology.
 
-Based on Cribl Cloud behavior as of version 4.21.x (validated November 2026).
+Based on Cribl Cloud behavior as of version 4.21.x (validated December 2026).
 
 ---
 
@@ -120,4 +120,4 @@ security/audit requirements.
 available at the same version as commercial Cloud. Check release notes for availability.
 
 ---
-Last updated: November 2026 | Cribl version: 4.21.x
+Last updated: December 2026 | Cribl version: 4.21.x
