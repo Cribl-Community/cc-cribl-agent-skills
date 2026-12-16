@@ -4,7 +4,7 @@ KQL operators, compute engines, Lake architecture, error classes.
 
 This module focuses on product-facing Search and Lake terminology.
 
-Based on Cribl Search/Lake behavior as of version 4.21.x (validated November 2026).
+Based on Cribl Search/Lake behavior as of version 4.21.x (validated December 2026).
 
 ---
 
@@ -234,4 +234,4 @@ When queries hit these limits, they may return partial results or
 `RESOURCE_LIMIT_ERROR` errors. Splitting queries by time range or dataset often resolves this.
 
 ---
-Last updated: November 2026 | Cribl version: 4.21.x
+Last updated: December 2026 | Cribl version: 4.21.x

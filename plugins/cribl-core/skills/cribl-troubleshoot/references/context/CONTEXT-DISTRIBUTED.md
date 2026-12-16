@@ -3,7 +3,7 @@
 Behavioral descriptions for the distributed runtime layer: job lifecycle, worker status,
 connection data, sync intervals, and captain coordination.
 
-Based on Cribl Stream/Edge behavior as of version 4.x (validated May 2026).
+Based on Cribl Stream/Edge behavior as of version 4.21.x (validated December 2026).
 
 ---
 
@@ -131,4 +131,4 @@ When Collector job HA is enabled, state is persisted via the captain; otherwise 
 Leader-only state.
 
 ---
-Last updated: May 2026 | Cribl version: 4.x
+Last updated: December 2026 | Cribl version: 4.21.x

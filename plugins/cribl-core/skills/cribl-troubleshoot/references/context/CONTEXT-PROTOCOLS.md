@@ -2,7 +2,7 @@
 
 NetFlow v9 and SNMP terminology for customers using these protocol-specific sources.
 
-Based on Cribl Stream/Edge behavior as of version 4.x (validated May 2026).
+Based on Cribl Stream/Edge behavior as of version 4.21.x (validated December 2026).
 
 ---
 
@@ -101,4 +101,4 @@ No standard meaning — must be correlated against vendor MIB.
 Always check `errorStatus` in GetResponse before using returned values.
 
 ---
-Last updated: May 2026 | Cribl version: 4.x
+Last updated: December 2026 | Cribl version: 4.21.x

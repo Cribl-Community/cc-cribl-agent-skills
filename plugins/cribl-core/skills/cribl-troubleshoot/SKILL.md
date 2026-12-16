@@ -118,7 +118,7 @@ Plus: `CONTEXT-CLOUD.md` for any Cribl.Cloud deployment, `CONTEXT-DISTRIBUTED.md
 5. **Cause** — What preceded the first bad signal? Distinguish trigger, root cause and contributing factors.
 6. **Synthesize** — Root cause with a confidence level, and what evidence is still missing.
 
-**Version-sensitive facts.** The knowledge base reflects Cribl 4.x (validated May 2026). When a conclusion hinges on a default value, a threshold, a version-specific behaviour or a feature's availability, verify it against the current docs before stating it — read the page linked in `FURTHER-READING.md`, or use the documentation cache helper from the product skill in this plugin: `python3 "${CLAUDE_PLUGIN_ROOT}/skills/cribl-product-skills/scripts/fetch_doc.py" "<docs.cribl.io URL>"`, starting from `https://docs.cribl.io/llms.txt`. If docs and knowledge base disagree, the docs win; say so.
+**Version-sensitive facts.** The knowledge base reflects Cribl 4.21.x (validated December 2026). When a conclusion hinges on a default value, a threshold, a version-specific behaviour or a feature's availability, verify it against the current docs before stating it — read the page linked in `FURTHER-READING.md`, or use the documentation cache helper from the product skill in this plugin: `python3 "${CLAUDE_PLUGIN_ROOT}/skills/cribl-product-skills/scripts/fetch_doc.py" "<docs.cribl.io URL>"`, starting from `https://docs.cribl.io/llms.txt`. If docs and knowledge base disagree, the docs win; say so.
 
 ---
 

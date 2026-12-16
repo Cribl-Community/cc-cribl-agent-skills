@@ -5,6 +5,17 @@ All notable changes to this marketplace and its plugins are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 plugin versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.3] — 2026-12-16
+
+Update all version references and knowledge base timestamps for Cribl 4.21.2
+
+### Changed
+
+- `cribl-stream-packs` — Function allowlist updated from 4.17 to 4.21; added deprecation notes for `tee`, `reverse_dns`, `prometheus_publisher`, `trim_timestamp`
+- `cribl-rest-collector-builder` — Version reference updated from 4.15 to 4.21
+- `cribl-product-skills` — Removed forward-looking roadmap language from OTel section; DEPLOYMENT-CONTEXTS.md updated to 4.21.x
+- `cribl-troubleshoot` — Knowledge base validated date updated to December 2026; all 8 context files updated from 4.x/May 2026 or November 2026 to 4.21.x/December 2026
+
 ## [1.0.2] — 2026-12-02
 
 Add cribl-troubleshoot; deployment-context checks in cribl-product-skills

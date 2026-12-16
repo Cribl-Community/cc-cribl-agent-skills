@@ -2,7 +2,7 @@
 
 CRIBL_* environment variables and process roles.
 
-Based on Cribl Stream/Edge behavior as of version 4.x (validated May 2026).
+Based on Cribl Stream/Edge behavior as of version 4.21.x (validated December 2026).
 
 ---
 
@@ -79,4 +79,4 @@ setup to provide the value.
 
 
 ---
-Last updated: May 2026 | Cribl version: 4.x
+Last updated: December 2026 | Cribl version: 4.21.x

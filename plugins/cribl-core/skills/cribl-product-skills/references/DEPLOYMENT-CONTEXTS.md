@@ -53,4 +53,4 @@ Identify the user's deployment context before giving commands, API calls or conf
 - **Config paths:** Standalone `$CRIBL_HOME/local/cribl/`; distributed Leader `$CRIBL_HOME/groups/<group>/local/cribl/` (Workers pull to `$CRIBL_HOME/local/cribl/`).
 
 ---
-Based on Cribl 4.x.
+Based on Cribl 4.21.x (December 2026).

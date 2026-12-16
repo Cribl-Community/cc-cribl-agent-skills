@@ -2,7 +2,7 @@
 
 Expression engine, C.* functions, lookup system, event breakers, capture levels.
 
-Based on Cribl Stream/Edge behavior as of version 4.x (validated May 2026).
+Based on Cribl Stream/Edge behavior as of version 4.21.x (validated December 2026).
 
 ---
 
@@ -157,4 +157,4 @@ Breakers operate before the pipeline — they determine what constitutes a singl
 before any Functions run on it.
 
 ---
-Last updated: May 2026 | Cribl version: 4.x
+Last updated: December 2026 | Cribl version: 4.21.x

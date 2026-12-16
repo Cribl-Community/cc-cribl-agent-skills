@@ -607,7 +607,7 @@ for k in ('mode', 'timeRangeType', 'earliest', 'latest'):
 PY
 ```
 
-On Cribl 4.15 that last loop prints:
+On Cribl 4.21 that last loop prints:
 
 ```
 mode -> string
