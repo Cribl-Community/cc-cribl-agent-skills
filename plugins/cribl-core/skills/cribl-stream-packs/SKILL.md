@@ -844,7 +844,7 @@ This is the loop the agent must follow when asked to build or modify a pack.
    > The exact format may vary by Cribl version. When in doubt, use the UI's Data Preview (which handles scoping internally) and reserve API testing for CI/CD automation after the format is confirmed manually.
 
 6. **Promote via Git (recommended)**
-   - Push the extracted folder to a Git repo. Cribl can `Import from Git` (Personal Access Token required for private repos) and later `Publish to Git` directly from the Pack’s row menu. Use branches per environment (`dev` → `test` → `main`). Cribl decides upgrade eligibility from `package.json.version`.
+   - Push the extracted folder to a Git repo. Cribl can `Import from Git` (Personal Access Token required for private repos) and later `Publish to Git` directly from the Pack’s row menu. Use branches per environment (`dev` → `test` → `main`). Cribl decides upgrade eligibility from `package.json.version` **on the branch or tag in the Pack's `spec`**. When upgrading via API, always send that `spec` back, or the upgrade can fall back to the repo's default branch (see *Upgrade a Git-installed Pack* in §13).
 
 ---
 
@@ -870,6 +870,7 @@ This is the loop the agent must follow when asked to build or modify a pack.
 18. **Never hand-convert between standalone JSON and pack YAML.** Use `scripts/pack-json-to-yaml.py` / `scripts/pack-yaml-to-json.py` (§6.7). The pipeline nesting change (`conf` unwraps into `conf.yml`) and the id→map-key move are exactly the kind of thing that is silently wrong when done by eye.
 19. **Get the wrapping-key question right per file** — `inputs:`/`outputs:` are wrapped; `jobs.yml`, `breakers.yml`, `vars.yml`, `samples.yml` are **not** (§6.3). A wrong wrapper installs cleanly and the objects simply never appear.
 20. **Omit `schedule.run.earliest`/`latest` in `jobs.yml`** and build the collection window in `collectRequestParams`. The relative-time strings the UI writes are numbers in the Pack schema and take out the whole Packs UI (§6.1b).
+21. **Upgrade a Git Pack with its own `spec`, per Worker Group.** Read `spec` from each group, send it back explicitly in the `PATCH`, and change it only when the user names a new branch or tag. Leaving `spec` out can pull the repo's default branch onto a group that tracks another one (§13, *Upgrade a Git-installed Pack*).
 
 ---
 
@@ -1046,6 +1047,51 @@ curl -sS -X PATCH "$BASE/api/v1/master/groups/$GROUP/deploy" \
 |---|---|
 | `missing required parameter: version` | Body omitted `version` — it is **not** optional |
 | (deploy with pack semver) | Wrong value — `version` must be the **commit SHA** from step 3, never `package.json` version |
+
+### Upgrade a Git-installed Pack (keep every instance on its own branch)
+
+The recipe above is for `.crbl` uploads. A Pack imported **from Git** is upgraded by re-fetching from its repo, and the branch or tag it tracks lives in the Pack's **`spec`** field (shown as *Branch or tag* in the UI). The UI keeps the current `spec` when you leave *Branch or tag* blank. **The API does not promise that** — a `PATCH` without `spec` can resolve to the repository's **default branch**. The same Pack is often installed from different branches in different Worker Groups (`dev` in test, `main` in prod), so one upgrade sent everywhere without `spec` can quietly put one branch's config onto groups that track another.
+
+**Rule: on every Git Pack upgrade, read `spec` from the group you are upgrading and send it back explicitly. Change it only when the user names a different branch or tag for that group.**
+
+**1. Read the current state, per group.** Never reuse one group's `spec` for another group.
+```bash
+curl -sS "$BASE/api/v1/m/$GROUP/packs/$PACK_ID" -H "$AUTH" \
+  | jq '.items[0] | {id, version, source, spec}'
+```
+- `source` starting `git+` (or a Git URL) → Git Pack, follow this section. Anything else → use the `.crbl` recipe above.
+- List and get return the Git `source` **masked** (`https://****@host/...`). That is fine: send it back unchanged. For a Git Pack the Leader clones from the stored URL, not from the string you send. **Do not ask for, rebuild or paste the token.**
+- **`spec` empty or missing** → the Pack tracks the repo's default branch. Do not guess. Ask the user which branch it should follow and send that.
+- To cover many groups, list them (`GET /api/v1/master/groups`). Then run step 1 in each group that has the Pack installed.
+
+**2. Show a plan and get a yes before changing anything.**
+
+| Group | Pack | Installed version | `spec` now | `spec` to send | Note |
+|---|---|---|---|---|---|
+| `cyber-test` | `my-pack` | 1.4.0 | `dev` | `dev` | same branch |
+| `cyber-prod` | `my-pack` | 1.3.2 | `main` | `main` | same branch |
+| `netops` | `my-pack` | 1.3.2 | *(empty)* | **ask** | tracks default branch today |
+
+Flag any row where `spec` changes, and every row where `spec` is empty.
+
+**3. Upgrade in place, with `source` and `spec` both set:**
+```bash
+curl -sS -X PATCH "$BASE/api/v1/m/$GROUP/packs/$PACK_ID" \
+  -H "$AUTH" -H "Content-Type: application/json" \
+  -d "$(jq -n --arg s "$SOURCE" --arg b "$SPEC" '{source:$s, spec:$b}')"
+```
+- `source` is required. Without it the API returns `400 Missing required parameter: source`.
+- **Credentials:** if the Pack authenticates with a stored secret (`secret` / `authType` in the GET response), leave both fields **out** of the PATCH, which keeps the stored pair. Never send `"secret": ""`, which clears it and breaks the next fetch.
+- **Tags:** if `spec` is a tag (`v1.3.2`, `1.3.2`), re-sending it re-installs the same version. Ask which tag to move to and send that.
+- `failed to upgrade: Version X.Y.Z is up to date` means the tracked branch has no new `package.json` version. Report it as "already current", not as a failure, and move on to the next group.
+
+**4. Verify, then commit and deploy that group** (steps 3 and 4 of the recipe above):
+```bash
+curl -sS "$BASE/api/v1/m/$GROUP/packs/$PACK_ID" -H "$AUTH" | jq '.items[0] | {version, spec}'
+```
+`spec` must equal what you sent, and `version` must have moved (or step 3 said "up to date"). If `spec` changed unexpectedly, **stop before commit**. Nothing is live until commit and deploy, so the group can still be reverted.
+
+**Output hygiene:** Git sources and error messages can carry `user:token@`. Before printing a `source`, a URL or an error body, mask any userinfo (`sed -E 's#://[^/@]+@#://****@#'`).
 
 Community / examples
 - Cribl Packs Dispensary: https://packs.cribl.io
@@ -1464,6 +1510,7 @@ Each shipped change requires updating **all four** of these — Cribl's upgrade 
 - **Building `.crbl` with macOS/BSD `tar` (`tar -czf` / even `tar --format=ustar -czvf`)** — install fails with `ENOENT: …/default/pack.yml` despite the file appearing in `tar -tzf`. Always use `gtar`; see §12.2.
 - **API upload alone (`PUT …/packs?filename=`)** — only stages a temp file (`{"source":"….<random>.crbl"}`). Without Install/Upgrade → Commit → Deploy the pack never activates; guessing POSTs without that `source` yields `Missing required parameter: source` / `Pack name cannot be empty`. Full recipe in §13.
 - **Re-install via POST when the pack already exists** — fails with `Pack Id conflicts with existing Pack`. Prefer `PATCH …/packs/<pack-id>` with `{"source":"…"}` to upgrade in place; DELETE + re-POST only for intentional wipe.
+- **Upgrading a Git Pack via API without `spec`** — the upgrade can resolve to the repo's default branch instead of the branch the Pack was imported from. Across Worker Groups that track different branches, this mixes one branch's config into another group. Read `spec` per group and send it back; see §13, *Upgrade a Git-installed Pack*.
 - **`C.vars.*` in Aggregations `timeWindow` (or other static toggles)** — silently fails / errors; `timeWindow`, `passthrough`, `metricsMode`, `cumulative`, `flushOnInputClose`, `sufficientStatsOnly` are literal config only. See §4.
 - **Wrapping pack variables under a top-level `vars:` key in `default/vars.yml`** — Cribl ignores the custom IDs. Knowledge → Variables shows only sample leftovers (`cribl.sourceA`, `unixtime`, …); `C.vars.MY_VAR` is `undefined`. Use top-level IDs + `lib: custom` (see §6.5). Observed 2026-08-17 on `cribl-timezone-anomaly-detector`.
 - **Wrapping Event Breakers under a `breakers:` key** — same silent-nothing failure as `vars:`. Unlike `inputs.yml`/`outputs.yml`, `breakers.yml` is keyed by ruleset *name* at the top level. Cribl's own `$CRIBL_HOME/default/cribl/breakers.yml` is the reference (`AWS Ruleset:` at column 0, with `lib: cribl`). See the table in §6.3.

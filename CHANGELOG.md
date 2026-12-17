@@ -5,6 +5,14 @@ All notable changes to this marketplace and its plugins are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 plugin versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.4] — 2026-12-17
+
+stream-packs: Git pack upgrades keep each worker group's spec
+
+### Changed
+
+- `cribl-stream-packs` — SKILL.md updated
+
 ## [1.0.3] — 2026-12-16
 
 Update all version references and knowledge base timestamps for Cribl 4.21.2
