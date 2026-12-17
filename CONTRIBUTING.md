@@ -80,7 +80,7 @@ The `description` is the single most important line you write. It is what Claude
 
 ## Releasing
 
-1. Update the version in `plugin.json` **and** in the marketplace `plugins[]` entry.
+1. Update the version in `plugin.json` **and** in the marketplace `plugins[]` entry. CI fails a pull request that changes a plugin without raising its version (`tools/check-version-bump.py`), because Claude Code only offers users an update when the version changes.
 2. Add a `CHANGELOG.md` entry describing what changed.
 3. Bump the marketplace `metadata.version` only when the catalog itself changes (a plugin added, removed, or renamed).
 4. Tag the release:

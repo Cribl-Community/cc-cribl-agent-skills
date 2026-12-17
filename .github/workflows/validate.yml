@@ -34,6 +34,19 @@ jobs:
             bash -n "$script" || exit 1
           done
 
+  version-bump:
+    name: Changed plugins bump their version
+    # Only a PR has a base to compare against; pushes to main already went through one.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check version bump against the base branch
+        run: python3 tools/check-version-bump.py "origin/${{ github.base_ref }}"
+
   cli:
     name: claude plugin validate --strict
     runs-on: ubuntu-latest
