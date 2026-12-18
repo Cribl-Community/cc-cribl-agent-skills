@@ -51,7 +51,7 @@ Releases are listed in [CHANGELOG.md](./CHANGELOG.md). For more on plugin manage
 
 | Plugin | Description |
 |--------|-------------|
-| **[cribl-core](./plugins/cribl-core/README.md)** | Cribl product expertise and authoring workflows. Answers product questions from live Cribl docs, builds and migrates Cribl Search dashboards, authors Stream and Search Packs, generates REST collector configs from API documentation, and troubleshoots Cribl deployments from logs and metrics. |
+| **[cribl-core](./plugins/cribl-core/README.md)** | Cribl product expertise and authoring workflows. Answers product questions from live Cribl docs, builds and migrates Cribl Search dashboards, authors Stream and Search Packs, generates REST collector configs from API documentation, troubleshoots Cribl deployments from logs and metrics, and onboards Cribl newcomers. |
 | **[app-creation](https://github.com/Cribl-Community/claude-cribl-app-plugins/tree/main/plugins/app-creation)** | Author Cribl Apps: `app-questions` → `app-brief` → `app-validate` → `app-implement`. Maintained in [claude-cribl-app-plugins](https://github.com/Cribl-Community/claude-cribl-app-plugins) and linked into this marketplace, so you get the latest from that repo — file issues and PRs there. |
 
 ## Skills
@@ -66,6 +66,7 @@ Installing `cribl-core` gives you six skills:
 | `cribl-search-packs` | Author and modify Cribl Search Packs: dashboards, saved searches, Datatypes, macros, lookups, `pack(…)` references, and `.crbl` packaging. |
 | `cribl-rest-collector-builder` | Turn a vendor's API docs into ready-to-import `collector.json` and `breaker.json` for a Cribl Stream REST collector. |
 | `cribl-troubleshoot` | Diagnose Stream, Edge, Search and Lake problems from logs, metrics, config and diag bundles: six phases of evidence-first triage, symptom playbooks, and a lookup for Cribl log lines, metrics and error strings. |
+| `cribl-onboarding` | Get a newcomer started with Cribl: asks what they want to achieve, explains what Cribl can do for them with a cribl.io video per capability, and builds a personal path — Sandboxes, the free Cribl.Cloud tier, Cribl University, a 10-minute setup on sample data, Cloud vs hybrid vs self-hosted, and the App Marketplace. |
 
 Skills activate automatically when your request matches, or you can invoke one directly — `/cribl-stream-packs`, `/cribl-dashboard-builder`, and so on.
 

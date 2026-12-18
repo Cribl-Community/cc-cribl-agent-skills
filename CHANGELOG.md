@@ -5,6 +5,15 @@ All notable changes to this marketplace and its plugins are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 plugin versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.6] — 2026-12-18
+
+add cribl-onboarding, a starter guide for Cribl newcomers
+
+### Changed
+
+- `cribl-onboarding` — SKILL.md added, references/APPS.md added, references/ARCHITECTURE.md added, references/DISCOVERY.md added, references/LEARNING-PATHS.md added, references/PRODUCTS.md added, references/QUICKSTART-10-MIN.md added, references/RESOURCES.md added, references/WHAT-CRIBL-DOES.md added
+- `cribl-product-skills` — SKILL.md updated
+
 ## [1.0.5] — 2026-12-18
 
 Repository and marketplace renamed: `claude-cribl-core-plugins` → `cc-cribl-agent-skills`.
