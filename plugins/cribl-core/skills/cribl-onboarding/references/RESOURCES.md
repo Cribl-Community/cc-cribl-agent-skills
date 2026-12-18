@@ -40,6 +40,7 @@ For a video **per capability and per business outcome** (reduce, route, search, 
 
 | Resource | Link | Use it for |
 |---|---|---|
+| **What is agentic telemetry?** (pinned blog post) | https://cribl.io/blog/what-is-agentic-telemetry/ | The why: read this first. If they agree with it, Cribl is what they need (see `VISION.md`) |
 | **Platform overview** (with overview video) | https://cribl.io/platform/ | The 5-minute "what is Cribl" |
 | **Resource library** | https://cribl.io/resources/ | Concept videos, demo videos, webinars, case studies, solution briefs |
 | Stream product page | https://cribl.io/products/stream/ | Concept and demo videos for Stream |
@@ -54,8 +55,10 @@ For a video **per capability and per business outcome** (reduce, route, search, 
 | Cribl AI page | https://cribl.io/products/cribl-ai/ | Copilot and AI features |
 | Search demo: getting data in | https://cribl.io/resources/vd/cribl-search-demo-getting-data-in/ | Lakehouse ingestion walkthrough |
 | Search demo: security investigation | https://cribl.io/resources/vd/cribl-search-demo-security-investigation/ | A SOC-style investigation |
-| Concept video: Packs | https://cribl.io/resources/vd/cribl-concepts-packs/ | What Packs are and why they save time |
-| Cribl U YouTube channel | linked from https://cribl.io/university/ | Bite-sized how-to videos (Mask, Suppress, Eval, syslog…) |
+| Coffee Break Ep 15: Routes part 4 and Cribl Packs | https://www.youtube.com/watch?v=ifL58wqWmiA | What Packs are and why they save time (2026-09) |
+| **Cribl on YouTube** | https://www.youtube.com/@Cribl/videos (playlists: https://www.youtube.com/@Cribl/playlists) | Concepts, demos, CriblCon talks, customer stories. Playlists by goal are in `BLOG-AND-YOUTUBE.md` |
+| Cribl University on YouTube | https://www.youtube.com/@Cribl_University | Bite-sized how-to videos (Mask, Suppress, Eval, syslog…) |
+| **Cribl blog** | https://cribl.io/blog/ | How-tos, launches, use cases, customer stories. Newcomer posts by topic are in `BLOG-AND-YOUTUBE.md` |
 
 ---
 

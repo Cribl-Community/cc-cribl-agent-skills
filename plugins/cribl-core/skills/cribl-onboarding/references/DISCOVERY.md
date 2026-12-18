@@ -55,11 +55,12 @@ Stop asking once you can pick a row in the goal map. Discovery is a means, not t
 
 ## Default path (they said "skip" or "just show me")
 
-1. Watch the Cribl overview video on the platform page and step through one interactive demo.
-2. Do the **Cribl Stream** Sandbox course.
-3. Sign up for the free Cribl.Cloud tier and run the 10-minute quickstart.
-4. Enrol in Cribl University and start **Cribl Certified User**.
-5. Join the Cribl Community Slack.
+1. Read **What is agentic telemetry?** (https://cribl.io/blog/what-is-agentic-telemetry/) and run the vision check in `VISION.md`.
+2. Watch the CriblCon 2026 keynote or the platform overview, and step through one interactive demo.
+3. Do the **Cribl Stream** Sandbox course.
+4. Sign up for the free Cribl.Cloud tier and run the 10-minute quickstart.
+5. Enrol in Cribl University and start **Cribl Certified User**, and watch *Cribl On Your Coffee Break* episodes 1–20 alongside.
+6. Join the Cribl Community Slack.
 
 ---
 

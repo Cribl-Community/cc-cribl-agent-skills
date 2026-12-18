@@ -80,3 +80,4 @@ Stream Sandbox → **CC User** → free Cloud org as a personal lab → **Admin 
 - **Commit & Deploy** after every change on Cloud.
 - **Start from a Pack** for any common source; don't hand-write what the Dispensary already has.
 - **Ask early** in the Community Slack: Cribl engineers answer there.
+- **Keep a feed:** follow the Cribl blog (https://cribl.io/blog/) and subscribe to the Cribl YouTube channel (https://www.youtube.com/@Cribl). The "On Release Days We Wear Teal" playlist covers each release.
