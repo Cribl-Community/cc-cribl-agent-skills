@@ -5,6 +5,27 @@ All notable changes to this marketplace and its plugins are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 plugin versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.5] — 2026-12-18
+
+Repository and marketplace renamed: `claude-cribl-core-plugins` → `cc-cribl-agent-skills`.
+
+### Changed
+
+- The repository is now `Cribl-Community/cc-cribl-agent-skills`. GitHub redirects the old URL.
+- The marketplace `name` is now `cc-cribl-agent-skills`, so plugins install as `cribl-core@cc-cribl-agent-skills` and `app-creation@cc-cribl-agent-skills`. Marketplace catalog version 1.2.0.
+- `cribl-core` `repository` URL updated. No skill content changed.
+
+### Migrating
+
+Plugins installed from `claude-cribl-core-plugins` stop updating. Re-add the marketplace under its new name:
+
+```bash
+claude plugin marketplace remove claude-cribl-core-plugins
+claude plugin marketplace add Cribl-Community/cc-cribl-agent-skills
+claude plugin install cribl-core@cc-cribl-agent-skills
+claude plugin install app-creation@cc-cribl-agent-skills   # only if you used it
+```
+
 ## [1.0.4] — 2026-12-17
 
 stream-packs: Git pack upgrades keep each worker group's spec

@@ -5,7 +5,7 @@ Thanks for helping improve these plugins. This repo is a Claude Code **plugin ma
 ## Repository layout
 
 ```
-claude-cribl-core-plugins/
+cc-cribl-agent-skills/
 ├── .claude-plugin/
 │   └── marketplace.json          # marketplace manifest — lists every plugin
 ├── plugins/
@@ -46,7 +46,7 @@ Also install your branch locally and exercise the skill for real:
 
 ```bash
 claude plugin marketplace add /path/to/your/clone
-claude plugin install cribl-core@claude-cribl-core-plugins
+claude plugin install cribl-core@cc-cribl-agent-skills
 ```
 
 ## Writing skills
