@@ -1,4 +1,4 @@
-# Claude Cribl Core Plugins
+# Cribl Agent Skills
 
 Claude Code plugins that give Claude working expertise in the [Cribl](https://cribl.io) product suite — Stream, Edge, Search, Lake — plus the authoring workflows that go with it: dashboards, Stream and Search Packs, and REST collector configs.
 
@@ -6,12 +6,21 @@ Answers come from the **live official docs** (`docs.cribl.io`), not from model m
 
 ## Installation
 
+> **Installed before 1.0.5?** This repo was renamed from `claude-cribl-core-plugins` to `cc-cribl-agent-skills`, and so was the marketplace. The old marketplace entry no longer updates. Remove it and add the new one (run these in a terminal, or drop the `claude ` prefix inside Claude Code):
+>
+> ```bash
+> claude plugin marketplace remove claude-cribl-core-plugins
+> claude plugin marketplace add Cribl-Community/cc-cribl-agent-skills
+> claude plugin install cribl-core@cc-cribl-agent-skills
+> claude plugin install app-creation@cc-cribl-agent-skills   # only if you used it
+> ```
+
 Inside Claude Code, run:
 
 ```
-/plugin marketplace add Cribl-Community/claude-cribl-core-plugins
-/plugin install cribl-core@claude-cribl-core-plugins
-/plugin install app-creation@claude-cribl-core-plugins
+/plugin marketplace add Cribl-Community/cc-cribl-agent-skills
+/plugin install cribl-core@cc-cribl-agent-skills
+/plugin install app-creation@cc-cribl-agent-skills
 ```
 
 Then `/reload-plugins` (or restart Claude Code). That's it — the skills below are available. Install only the plugins you need: `app-creation` is for authoring Cribl Apps.
@@ -19,21 +28,21 @@ Then `/reload-plugins` (or restart Claude Code). That's it — the skills below 
 Or from a terminal:
 
 ```bash
-claude plugin marketplace add Cribl-Community/claude-cribl-core-plugins
-claude plugin install cribl-core@claude-cribl-core-plugins
-claude plugin install app-creation@claude-cribl-core-plugins
+claude plugin marketplace add Cribl-Community/cc-cribl-agent-skills
+claude plugin install cribl-core@cc-cribl-agent-skills
+claude plugin install app-creation@cc-cribl-agent-skills
 ```
 
-Prefer the menus? Run `/plugin` → **Marketplaces** → **Add Marketplace**, paste `https://github.com/Cribl-Community/claude-cribl-core-plugins`, then install `cribl-core` and/or `app-creation`.
+Prefer the menus? Run `/plugin` → **Marketplaces** → **Add Marketplace**, paste `https://github.com/Cribl-Community/cc-cribl-agent-skills`, then install `cribl-core` and/or `app-creation`.
 
 > **Already installed `app-creation` from `claude-cribl-app-plugins`?** It is the same plugin. Keep one copy, or every app skill shows up twice — e.g. `claude plugin uninstall app-creation@claude-cribl-app-plugins` before installing it from here.
 
 ### Updating
 
 ```bash
-claude plugin marketplace update claude-cribl-core-plugins
-claude plugin update cribl-core@claude-cribl-core-plugins
-claude plugin update app-creation@claude-cribl-core-plugins
+claude plugin marketplace update cc-cribl-agent-skills
+claude plugin update cribl-core@cc-cribl-agent-skills
+claude plugin update app-creation@cc-cribl-agent-skills
 ```
 
 Releases are listed in [CHANGELOG.md](./CHANGELOG.md). For more on plugin management, see the [Claude Code documentation](https://docs.claude.com/en/docs/claude-code/plugins).
