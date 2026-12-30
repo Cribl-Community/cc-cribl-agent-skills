@@ -1,0 +1,74 @@
+name: monthly-check
+
+# Once a month: is the latest release sound, are the docs links alive, and has a
+# newer Cribl version shipped than the skills are written for? Findings go into
+# one open issue labelled `monthly-check`; a clean run closes it.
+on:
+  schedule:
+    - cron: '17 6 1 * *'   # 06:17 UTC on the 1st
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: monthly-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # tags and release/* branches
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Validate manifests and skill frontmatter
+        id: validate
+        continue-on-error: true
+        run: python3 tools/validate-manifests.py | tee validate.log
+
+      - name: Release, Cribl version and doc links
+        id: check
+        continue-on-error: true
+        run: python3 tools/monthly-check.py --report report.md
+
+      - name: File, update or close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VALIDATE: ${{ steps.validate.outcome }}
+          CHECK: ${{ steps.check.outcome }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          title="Monthly check — $(date -u +%Y-%m)"
+          [ -s report.md ] || printf '## Monthly check\n\nThe check script did not produce a report — see the run log.\n' > report.md
+          if [ "$VALIDATE" != success ]; then
+            { printf '\n### validate-manifests.py failed\n\n```\n'; tail -40 validate.log; printf '```\n'; } >> report.md
+          fi
+          cat >> report.md <<EOF
+
+          ---
+          Run: $RUN_URL
+          EOF
+
+          gh label create monthly-check --color BFD4F2 --description "Monthly release and freshness check" --force >/dev/null
+          open=$(gh issue list --label monthly-check --state open --json number --jq '.[0].number // empty')
+
+          if [ "$VALIDATE" = success ] && [ "$CHECK" = success ]; then
+            if [ -n "$open" ]; then
+              gh issue comment "$open" --body "All checks passed on $(date -u +%Y-%m-%d). $RUN_URL"
+              gh issue close "$open"
+            fi
+            echo "clean"
+          elif [ -n "$open" ]; then
+            gh issue edit "$open" --title "$title" --body-file report.md
+            gh issue comment "$open" --body "Re-checked $(date -u +%Y-%m-%d) — report updated above. $RUN_URL"
+          else
+            gh issue create --title "$title" --label monthly-check --body-file report.md
+          fi

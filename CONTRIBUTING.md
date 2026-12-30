@@ -90,6 +90,10 @@ The `description` is the single most important line you write. It is what Claude
 
 Use patch versions for fixes and clarifications, minor for new skills or capabilities, major for changes that break how an existing skill is invoked.
 
+### Monthly check
+
+`.github/workflows/monthly-check.yml` runs `tools/monthly-check.py` on the 1st of each month (or on demand from the Actions tab). It checks that the latest release is consistent (manifests, `CHANGELOG.md`, tag on `main`, no leftover `release/*` branch). It also checks that every `docs.cribl.io` link in the skills still resolves, and that the Cribl version the docs serve is not newer than the version the skills are written for. Findings go into one open issue labelled `monthly-check`, and a clean run closes it. Run it locally with `python3 tools/monthly-check.py`.
+
 ## Reporting problems
 
 Open an issue with the Cribl product and version, what you asked, what the skill produced, and what you expected. For a Pack or dashboard that Cribl rejected, include the exact error — those messages are frequently misleading, and capturing them is how the gotcha sections get written.
