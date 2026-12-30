@@ -12,7 +12,7 @@ reference beyond what the troubleshooting knowledge pack covers.
 - [Cribl Stream Overview](https://docs.cribl.io/stream/getting-started-guide)
 - [Distributed Deployment](https://docs.cribl.io/stream/deploy-distributed)
 - [Worker Processes](https://docs.cribl.io/stream/scaling)
-- [Data Flow](https://docs.cribl.io/stream/data-flow)
+- [Event Processing Order](https://docs.cribl.io/stream/event-processing-order/)
 
 ## Sources & Destinations
 
@@ -26,47 +26,47 @@ reference beyond what the troubleshooting knowledge pack covers.
 - [Pipelines](https://docs.cribl.io/stream/pipelines)
 - [Routes](https://docs.cribl.io/stream/routes)
 - [Functions Reference](https://docs.cribl.io/stream/functions)
-- [Expressions](https://docs.cribl.io/stream/expressions)
-- [Lookups](https://docs.cribl.io/stream/lookups)
+- [Expressions](https://docs.cribl.io/stream/cribl-reference/)
+- [Lookups](https://docs.cribl.io/stream/lookups-about/)
 - [Packs](https://docs.cribl.io/stream/packs)
 
 ## Persistent Queue & Backpressure
 
 - [Persistent Queues](https://docs.cribl.io/stream/persistent-queues)
-- [Backpressure](https://docs.cribl.io/stream/backpressure)
+- [Backpressure](https://docs.cribl.io/stream/manage-backpressure/)
 
 ## Monitoring & Diagnostics
 
 - [Internal Metrics](https://docs.cribl.io/stream/internal-metrics)
 - [Monitoring](https://docs.cribl.io/stream/monitoring)
-- [Health API](https://docs.cribl.io/stream/api-reference)
-- [Diagnostic Bundles](https://docs.cribl.io/stream/diag-bundle)
-- [Logs](https://docs.cribl.io/stream/logs)
+- [Health API](https://docs.cribl.io/cribl-as-code/api-reference/control-plane/cribl-stream/)
+- [Diagnose Issues (diag bundles)](https://docs.cribl.io/stream/diagnosing/)
+- [Internal Logs](https://docs.cribl.io/stream/internal-logs/)
 
 ## Edge
 
 - [Cribl Edge Overview](https://docs.cribl.io/edge/getting-started-guide)
-- [Edge Fleet Management](https://docs.cribl.io/edge/fleet)
-- [Edge Collectors](https://docs.cribl.io/edge/collectors)
-- [Edge on Kubernetes](https://docs.cribl.io/edge/deploy-kubernetes)
+- [Edge Fleet Management](https://docs.cribl.io/edge/fleet-management/)
+- [Edge Sources](https://docs.cribl.io/edge/sources/)
+- [Edge on Kubernetes](https://docs.cribl.io/edge/deploy-running-kubernetes/)
 
 ## Search & Lake
 
 - [Cribl Search Overview](https://docs.cribl.io/search/getting-started-guide)
-- [KQL Reference](https://docs.cribl.io/search/kql-reference)
-- [Cribl Lake Overview](https://docs.cribl.io/lake/getting-started-guide)
+- [KQL Reference](https://docs.cribl.io/search/language-reference/)
+- [Cribl Lake Overview](https://docs.cribl.io/lake/about/)
 - [Datasets](https://docs.cribl.io/lake/datasets)
 
 ## Cloud
 
-- [Cribl.Cloud Overview](https://docs.cribl.io/cloud/getting-started-guide)
-- [Cloud RBAC](https://docs.cribl.io/cloud/rbac)
-- [Workspaces](https://docs.cribl.io/cloud/workspaces)
+- [About Cribl.Cloud](https://docs.cribl.io/stream/deploy-cloud/)
+- [Roles and Policies](https://docs.cribl.io/iam/roles-policies/)
+- [Workspaces](https://docs.cribl.io/stream/workspaces/)
 
 ## Configuration
 
 - [Environment Variables](https://docs.cribl.io/stream/environment-variables)
-- [Licensing](https://docs.cribl.io/stream/licensing)
+- [Licensing](https://docs.cribl.io/billing-licensing/on-prem-licensing/)
 
 ## AI, Guard, Detect & Apps
 
@@ -81,11 +81,11 @@ reference beyond what the troubleshooting knowledge pack covers.
 ## API Reference
 
 - [REST API — Core](https://docs.cribl.io/cribl-as-code/api-reference/)
-- [REST API — Stream](https://docs.cribl.io/stream/api-reference)
-- [REST API — Edge](https://docs.cribl.io/edge/api-reference)
-- [REST API — Search](https://docs.cribl.io/search/api-reference)
-- [REST API — Lake](https://docs.cribl.io/lake/api-reference)
-- [REST API — Insights](https://docs.cribl.io/insights/api-reference)
+- [REST API — Stream](https://docs.cribl.io/cribl-as-code/api-reference/control-plane/cribl-stream/)
+- [REST API — Edge](https://docs.cribl.io/cribl-as-code/api-reference/control-plane/cribl-edge/)
+- [REST API — Search](https://docs.cribl.io/cribl-as-code/api-reference/control-plane/cribl-search/)
+- [REST API — Lake](https://docs.cribl.io/cribl-as-code/api-reference/control-plane/cribl-lake/)
+- [REST API — Insights](https://docs.cribl.io/cribl-as-code/api-reference/control-plane/cribl-insights/)
 - [CLI Reference](https://docs.cribl.io/stream/cli-reference)
 
 ## Cribl Public Resources

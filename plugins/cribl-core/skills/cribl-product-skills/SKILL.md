@@ -49,7 +49,7 @@ Choose the **one or two most relevant doc-set indexes** from the global index an
 | Edge | `https://docs.cribl.io/agents/edge/llms.txt` |
 | Search | `https://docs.cribl.io/agents/search/llms.txt` |
 | Lake | `https://docs.cribl.io/lake/llms.txt` |
-| Cribl AI / Copilot | `https://docs.cribl.io/copilot/llms.txt` |
+| Cribl AI | `https://docs.cribl.io/cribl-ai/llms.txt` |
 | Cribl as Code / APIs | `https://docs.cribl.io/cribl-as-code/llms.txt` |
 | Reference architectures | `https://docs.cribl.io/reference-architectures/llms.txt` |
 | Common use cases | `https://docs.cribl.io/use-cases/llms.txt` |
