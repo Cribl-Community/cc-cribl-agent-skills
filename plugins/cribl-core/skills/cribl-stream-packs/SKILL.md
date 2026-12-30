@@ -956,14 +956,14 @@ Authoritative Cribl docs — always prefer these over the agent’s priors.
 
 - Packs overview: https://docs.cribl.io/stream/packs/
 - Create a Pack: https://docs.cribl.io/stream/packs/#create-a-pack
-- Pack‑Based Config Management: https://docs.cribl.io/stream/pack-management/
-- Version Control Packs in External Git Repos: https://docs.cribl.io/stream/version-control-packs/
+- Pack‑Based Config Management: https://docs.cribl.io/stream/pack-config-management-intro/
+- Version Control Packs in External Git Repos: https://docs.cribl.io/stream/pack-config-management-external-git-repo/
 - Packs Publication Standards: https://docs.cribl.io/stream/packs-standards/
 - Configuration Files (full YAML index): https://docs.cribl.io/stream/configuration-files/
 - Pipelines: https://docs.cribl.io/stream/pipelines/
 - Functions index: https://docs.cribl.io/stream/functions/
 - Eval: https://docs.cribl.io/stream/eval-function/ · Mask: https://docs.cribl.io/stream/mask-function/ · Parser: https://docs.cribl.io/stream/parser-function/ · Aggregations: https://docs.cribl.io/stream/aggregations-function/ · Suppress: https://docs.cribl.io/stream/suppress-function/ · Sampling: https://docs.cribl.io/stream/sampling-function/ · Lookup: https://docs.cribl.io/stream/lookup-function/ · Code: https://docs.cribl.io/stream/code-function/
-- Cribl Expressions (`C.*`): https://docs.cribl.io/stream/expressions/
+- Cribl Expressions (`C.*`): https://docs.cribl.io/stream/cribl-reference/
 - Reducing Windows XML: https://docs.cribl.io/stream/usecase-win-xml/
 - Routes: https://docs.cribl.io/stream/routes/
 - Event Breakers: https://docs.cribl.io/stream/event-breakers/

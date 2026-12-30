@@ -5,6 +5,16 @@ All notable changes to this marketplace and its plugins are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 plugin versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.7] — 2026-12-30
+
+cribl-core: fix 24 docs links after the docs.cribl.io restructure
+
+### Changed
+
+- `cribl-product-skills` — SKILL.md updated
+- `cribl-stream-packs` — SKILL.md updated
+- `cribl-troubleshoot` — references/FURTHER-READING.md updated
+
 ## [1.0.6] — 2026-12-18
 
 add cribl-onboarding, a starter guide for Cribl newcomers
